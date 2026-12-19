@@ -1,0 +1,282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16485A}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Rank-two maximizers of spectral spread on an entry interval}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}SP-08\quad Spectral spread on an entry interval}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ink} SP-08 \quad / \quad RESEARCH DRAFT \hfill 15 DECEMBER 2026}
+\par\vspace{1em}
+\noindent{\LARGE\bfseries Rank-two maximizers of spectral spread\\[2pt]
+in every order without a search\par}
+\vspace{1em}
+\noindent
+\textbf{Review status.} This is a proposed proof, open pending independent
+line-by-line review. All decimal constants denote exact rationals.
+\medskip
+
+\noindent
+The Fallat--Xing question asks whether some maximizer over a real
+symmetric entry interval has rank two and uses just the endpoints.
+We give an argument for all orders and characterize the equality cases.
+It uses no search over endpoint matrices or parameter intervals.
+
+\section{Statement and reductions}\label{sec:prior}
+Write $J$ for the matrix of ones and $\mathbf 1$ for the vector of ones.
+For a real symmetric matrix $A$ let
+$s(A)=\lambda_{\max}(A)-\lambda_{\min}(A)$.
+Throughout, $\beta=1-a$, $\gamma=2-\beta$, $c=4-\beta=3+a$.
+If $z$ is the indicator of $k$ coordinates, $1\le k<n$, put
+$B_k=S_{n,k}(a)=J-\beta zz^\top$. This matrix is all ones except
+for a principal $k$ by $k$ block of $a$'s. On the span of the two
+group indicators its trace is
+$n-\beta k$ and its determinant is $-\beta k(n-k)$. It vanishes
+on the orthogonal complement. Thus it has rank two and
+\begin{equation}\label{eq:round}
+ s(B_k)^2=4n^2/c-\beta c(k-n/c)^2.
+\end{equation}
+Since $n/4<n/c\le n/2$, some nearest integer always lies in $[1,n-1]$
+when $n\ge2$.
+
+\begin{theorem}\label{thm:main}
+Suppose $n\ge2$ and $-1\le a<1$. Among real symmetric $n$ by $n$ matrices
+with all entries in $[a,1]$, including the diagonal, the maximum spread
+is $s(B_k)$ for $k$ nearest to $n/(3+a)$.
+Both choices are optimal at a rounding tie. Moreover, for $-1<a<1$
+these are all the maximizers up to simultaneous permutation of rows and
+columns. At $a=-1$ we may also conjugate by any diagonal sign matrix,
+and these are all the maximizers then.
+\end{theorem}
+The point of the proof is to retain the rounding loss in
+\eqref{eq:round}, including equality for $n/c$ a half integer.
+We first show that every entry is an endpoint. Draw an edge for
+each $a$, counting loops. Our target for $a>-1$ is one clique and
+isolates in this graph.
+
+\smallskip
+\noindent
+\textbf{For $-1<a\le0$} we compare the two interlacing lists left
+after removing the eigenvalues that determine the spread. The
+product comparison in Lemma~\ref{lem:lists} and the sum-of-squares
+bound \eqref{eq:interlace} measure the cost of different unlooped rows.
+
+\smallskip
+\noindent
+\textbf{For $0<a<1$} we use two values of a resolvent, one for each
+extreme eigenvalue. A finite exchange (Lemma~\ref{lem:word}) reduces
+one sign class to a clique or a join. An exact remainder handles
+the other. The last step uses the fact that once the first clique has
+integer size, a competing second clique must lie within one vertex of it.
+
+\smallskip
+\noindent{\small
+This draft builds on the 14 December SP-08 argument and ideas from
+Sahraneshinsamani's signed-threshold and Perron moment approach.
+Identity~\eqref{eq:holden} and its nonpositive comparison follow
+S.~Holden, \emph{SP-08: Centered Rank-Two Sign Matrices}, 13 September
+2026, Section 4. All comparisons are derived below.}
+\clearpage
+\subsection{The form of a maximizer}
+A maximizer exists even by a finite reduction. Given any matrix in the
+box, fix its unit extreme eigenvectors. Moving each independent entry
+to the endpoint that maximizes the difference of their two Rayleigh
+quotients can only increase the spread. A largest spread among the
+finitely many endpoint matrices therefore suffices for existence.
+
+Let $A$ be any maximizer in the full box. Its spread is positive by
+comparison with $B_1$.
+For unit top and bottom eigenvectors $x,y$ put $E=xx^\top-yy^\top$.
+The linear functional $C\mapsto\tr(EC)$ is bounded above by $s(C)$
+and attains equality at $A$. Therefore $A_{ij}=a$ for $E_{ij}<0$
+and $A_{ij}=1$ for $E_{ij}>0$.
+
+In fact there are no ties. If $E_{ij}=0$, changing that entry and
+its symmetric mate by any allowed nonzero amount preserves the
+linear functional. Thus the same vectors attain both Rayleigh bounds
+on the changed matrix, since its spread cannot have increased.
+The vectors $x,y$ are orthogonal since the spread is positive. They
+are eigenvectors of the change for the same eigenvalue, since the
+difference of their Rayleigh quotients on the change is zero.
+Every nonzero eigenvalue of the change is simple. Thus both vectors
+belong to its kernel and vanish on the affected indices.
+Then a whole row of $E$ vanishes, so applying the same reasoning across
+this row forces both vectors to vanish everywhere.
+
+Consequently $A=J-\beta H$ with $H$ symmetric and binary. Set
+$S=J-2H$, so $A=(\gamma J+\beta S)/2$. By comparison with the
+nearest integer block,
+\begin{equation}\label{eq:violation}
+ \Delta=\frac{4n^2/c-s(A)^2}{\beta}
+   \le c\,\dist(n/c,\mathbb Z)^2\le c/4 .
+\end{equation}
+Thus $s(A)^2\ge n^2+\beta(n^2/c-c/4)>n^2$, since $2n>c$.
+Since $\|A\|\le n$, the extreme eigenvalues have opposite signs.
+
+\paragraph{The symmetric interval.}
+Suppose $a=-1$, so $A=S$ and $s(A)^2\ge2n^2-1$ by \eqref{eq:round}.
+Two rows with the same diagonal sign must agree up to a sign.
+Otherwise, after multiplying by a common sign and conjugating by a
+diagonal sign matrix, their indices and a distinguishing third
+index give a principal submatrix
+\[
+ \begin{pmatrix}1&1&1\\1&1&-1\\1&-1&\pm1\end{pmatrix}.
+\]
+Indeed normalize the first two diagonal signs and their mutual entry
+to $1$. Disagreement must now be in a third column.
+This submatrix has eigenvalue $2$ and the remaining two roots satisfy
+$x^2\mp x-2=0$. By interlacing some eigenvalue other than the two
+extremes has modulus at least $1$, even after reversing the common
+sign. Thus $s(A)^2\le2(\tr A^2-1)=2n^2-2$, a contradiction.
+Both diagonal signs must occur, as otherwise the matrix has rank one.
+Within each diagonal class switch signs so all rows agree. This is
+possible by taking the multipliers relating those rows to a fixed
+representative, since multiplying the columns by signs preserves row
+equalities. The cross entries are then constant and a simultaneous
+switch on one class can make them all positive. We have obtained
+a block $B_k$, so \eqref{eq:round} gives precisely the claimed choices.
+
+\paragraph{The asymmetric interval.}
+We now have $\gamma>0$. For $n=2$ the squared spread is the squared
+diagonal difference plus four times the squared off-diagonal entry.
+Its maximum requires opposite diagonal endpoints and off-diagonal
+entry $1$. Thus take $n\ge3$. For every sign vector $d$,
+\[
+ \mathbf1^\top E\mathbf1\ge d^\top Ed .
+\]
+Indeed replace $S$ by $\diag(d)S\diag(d)$, keeping the $J$ term
+unchanged, and test with $\diag(d)x,\diag(d)y$. The contribution of
+$S$ is preserved, so maximality proves the inequality.
+Equivalently the sum of $E_{ij}$ with $i$ in a set and $j$ outside
+is nonnegative for every set. Taking singletons gives
+$r_i:=\sum_{j\ne i} E_{ij}\ge0$. If every $r_i$ vanished,
+the cut at $\{i,j\}$ would give $r_i+r_j-2E_{ij}\ge0$ for $i\ne j$.
+All off-diagonal entries would then be nonpositive with zero row
+sums off the diagonal, contrary to the absence of ties.
+Hence $\mathbf1^\top E\mathbf1=\sum r_i>0$ since $\tr E=0$.
+Orient $x$ so that $X=\mathbf1^\top x>|Y|$, where $Y=\mathbf1^\top y$.
+By the singleton cuts $Xx_i-Yy_i\ge E_{ii}$.
+In particular $x_i>0$ whenever $E_{ii}>0$ since then $|x_i|>|y_i|$.
+These vertices form an independent set in $H$.
+The other vertices have $|y_i|>|x_i|$ and form at most two cliques
+with loops, separated according to the sign of $y_i$, with no edges
+between the cliques. Denote the independent set of unlooped vertices
+by $F$. A clique in $H$ always includes the loops. We will also use
+that no nontrivial cut consists entirely of edges of $H$, as every
+entry of $E$ across such a cut would be negative.
+
+We suppose for a contradiction that $H$ fails to be a single clique
+with isolates. The cases $H=0$ and $H=J$ are already impossible because the
+spread exceeds $n$. Once the contradiction is obtained,
+\eqref{eq:round} will finish the proof.
+
+\subsection{Two elementary block identities}
+We use the same identities with real positive group masses, where
+an array on the groups denotes its congruence by the diagonal matrix
+of square roots of the masses, with any additional zero eigenvalues.
+This is the compression to normalized group indicators at integer sizes.
+Use $N$ for total mass and $\mathcal D$ for the analogue of $\Delta$
+with $N$ in place of $n$. We use the spectral theorem and the
+min--max principle, including interlacing for compressions and
+rank-one updates. For a symmetric nonnegative matrix, replacing a
+unit eigenvector of largest absolute eigenvalue by its entrywise
+absolute value gives a nonnegative top eigenvector, with eigenvalue
+equal to the spectral radius. For positive entries this vector is
+strictly positive by the eigenvector equation.
+
+\paragraph{Two disjoint cliques and isolates.}
+Let $H$ consist of two cliques of masses $P\ge B>0$ and isolates
+of total mass $N-P-B\ge0$. Suppose $J/\beta-H$ has extreme eigenvalues
+$L>0$ and $-r<0$. Write $-m$ for the remaining eigenvalue on the
+three indicators, adjoining zero if the last group is absent. Then
+$0\le m<B$ by interlacing a positive rank-one update of
+$-\diag(P,B,0)$. Indeed if $P>B$ the pole $-B$ has nonzero overlap
+and is removed. If $P=B$ just one copy remains and it is the bottom.
+Indeed an eigenvector at $-B$ must be orthogonal to the rank-one
+direction by the equation in the $B$ coordinate. It must therefore
+lie in the original $-B$ eigenspace and be orthogonal to that direction.
+Let $U=P-m$, $V=B-m$, $w=V/(U+V)$. Then
+\begin{equation}\label{eq:twoclique}
+ \mathcal D=c[(1-w)(P-N/c)^2+w(B-N/c)^2]+\beta UV.
+\end{equation}
+For the verification, if the last group has positive mass then the
+determinant is nonzero and $m>0$. The eigenvalue equation at $-m$ gives
+\[
+ \beta=P/U+B/V-(N-P-B)/m,\qquad
+ N=P+B+\gamma m+m^2/U+m^2/V .
+\]
+The latter identity also holds at $m=0$ without isolates.
+The trace gives $N/\beta-(L-r)=P+B-m=P+V$.
+By taking the squared Frobenius norm one obtains
+\begin{align*}
+ \mathcal D
+ &=c(P+V-N/c)^2+2\gamma(P^2+B^2-(P+V)^2)+2\beta m^2\\
+ &=c(P-N/c)^2+2m^2(1-V/U)+2(\beta-1)UV+\gamma V^2.
+\end{align*}
+The second equality uses the secular equation. Average the last
+line with the version interchanging $P,B$ and $U,V$, with weights
+$1-w,w$, to get \eqref{eq:twoclique}. For $B=0$ use $w=0$ and omit $\beta UV$, directly by
+\eqref{eq:round} with real masses. For two nonempty integer cliques both squares are
+at least $\dist(n/c,\mathbb Z)^2$ and $\beta UV>0$.
+This excludes the case with no edges out of $F$.
+
+\paragraph{A clique and a join.}
+On three groups of masses $B,P,v>0$ put a clique of mass $P$ in $H$,
+and join an independent set of mass $B$ to a second clique of mass $v$.
+Thus the array of $J-\beta H$ is
+\[
+ \begin{pmatrix}1&1&a\\1&a&1\\a&1&a\end{pmatrix}.
+\]
+Write the eigenvalues as $\lambda\ge\beta m>0>-\mu$.
+Indeed the determinant is $-\gamma\beta^2 BPv<0$ and the first
+diagonal entry is positive. The trace is $t=B+a(P+v)$.
+The sum of principal minors of order two is
+$-\beta B(P+v)+\beta\gamma v(B-P)$. Using these coefficients
+gives $(\lambda+\mu)^2=(t-\beta m)^2-4[e_2-\beta m(t-\beta m)]$
+with $e_2$ the indicated sum. This yields Holden's identity
+\begin{align}
+ \mathcal D
+ &=c(P+v-N/c)^2+4\gamma v(B-P)-2tm+3\beta m^2 \notag\\
+ &=c[(1-\gamma)(P+v-N/c)^2+\gamma(P-N/c)^2]
+       +\beta\gamma v^2+2t(\gamma v-m)+3\beta m^2 .
+ \label{eq:holden}
+\end{align}
+
+For $-1<a\le0$ and integer masses this already suffices, as in
+Holden's negative-parameter argument. Here $m\le\gamma v$.
+In detail, take the monic characteristic polynomial $f$ of the three
+groups and $g$ of the first and last groups. By expansion at
+$h_0=\beta\gamma v$ one has
+\[
+ g(z)=z^2-(B+av)z+a\beta Bv,\qquad
+ f(h_0)=h_0[g(h_0)-\beta\gamma^2 Pv].
+\]
+The smaller root of $g$ is nonpositive since $a\le0$, and its
+larger root is at least $\beta m$ by interlacing. If $h_0<\beta m$
+then $g(h_0)\le0$, contrary to $f(h_0)>0$ between zero and the
+smaller positive eigenvalue. For $t\ge0$ now use the two weighted
+squares in \eqref{eq:holden}. For $t<0$ we have $D=P+v-B>0$.
+Subtracting the block deficit at $B$ from \eqref{eq:holden} gives
+\[
+ \mathcal D-c(B-N/c)^2
+ =\gamma[(2v-D)^2+2BD]-2tm+3\beta m^2\ge0 .
+\]
+In the first case the weighted squares pay at least the rounding
+allowance, and in the second the square at $B$ does. Both have
+strict surplus from $3\beta m^2>0$, contrary to \eqref{eq:violation}.
+
+\input{negative-all}
+\input{positive-all}
+\end{document}

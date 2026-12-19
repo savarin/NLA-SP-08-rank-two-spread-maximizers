@@ -1,0 +1,23 @@
+## Problem statement
+
+For an integer $`n\ge2`$ and $`a\in[-1,1)`$, let
+
+```math
+\mathcal S_n[a,1]=\{A\in\mathbb R^{n\times n}:A=A^T,\ a\le A_{ij}\le1
+\text{ for all }i,j\}.
+```
+
+The spread of $`A`$ is $`s(A)=\lambda_{\max}(A)-\lambda_{\min}(A)`$.
+The Fallat–Xing conjecture asserts that there exists a matrix $`B`$ of rank
+exactly two, every entry of which belongs to $`\{a,1\}`$, such that
+
+```math
+s(B)=\max_{A\in\mathcal S_n[a,1]}s(A).
+```
+
+All diagonal entries are free to vary within the same interval as the
+off-diagonal entries. The assertion concerns existence of a rank-two maximizer;
+it does not assert that every maximizer has rank two. The normalization
+$`[a,1]`$, $`-1\le a<1`$, is the source's reduction of the arbitrary nondegenerate
+real-interval problem. All dimensions and intervals form one problem.
+

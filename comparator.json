@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Result.main_theorem"
+    "NLA.SP08.rank_two_maximizer",
+    "NLA.SP08.exact_maximum"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

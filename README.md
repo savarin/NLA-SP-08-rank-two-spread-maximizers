@@ -1,90 +1,80 @@
-# math
+# NLA-SP-08: Rank-two maximizers of spectral spread on an entry interval
 
-<!-- In a result repository the title is `# <catalog>-<ID>: <the catalog's title for the problem, exactly>`,
-for example `# NLA-RA-01: Optimal pivot count for RPCholesky trace approximation`. The paragraph under it has three
-parts, in this order: (1) the result in words, opening "Let …", with any limit on the claim; (2) one example a
-reader can check in their head; (3) "This answers problem <ID> of <catalog>, <who asked, or what it asks>[, in the
-negative]; <the best earlier result>." Every section below keeps its heading and its fixed sentences;
-`uv run scripts/check_records.py` checks them. -->
-The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ, through
-every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout and how to start a
-new result.
+Fix n ≥ 2 and −1 ≤ a < 1, and look at the real symmetric n × n matrices whose entries, diagonal included, all lie
+in [a, 1]. The largest spread λ_max − λ_min among them is attained by the matrix of ones with a k × k principal
+block of a's, for each integer k nearest to n/(3 + a), and its square is
+4n²/(3 + a) − (1 − a)(3 + a) dist(n/(3 + a), ℤ)². That matrix has rank exactly two and entries in {a, 1}. This
+answers problem SP-08 of OpenProblemsInNLA, the Fallat–Xing conjecture, in every order, with no computer search.
+For n = 2 and a = 0, k = 1: the matrix with rows (0, 1) and (1, 1) has eigenvalues (1 ± √5)/2, so its spread is
+√5, and no matrix with entries in [0, 1] does better.
 
 ## Status
 
-<!-- Three fixed rows, plus a "Proof data" row only when the proof uses a certificate. In the Paper row, give the
-paper's pages and the first eight hex digits of its SHA-256; then either "the last read this revision" or "the last
-read `<first eight hex digits>…`, and reviews/ lists every change since". -->
 | Part | State |
 |---|---|
-| Paper | placeholder, 2 pages (`paper/paper.tex`, SHA-256 `8e489e2c…`). No human review. No checks yet: [reviews/](reviews/README.md) |
-| Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
+| Paper | final, 24 pages (`paper/paper.tex`, SHA-256 `c85dbe65…`). No human review. AI checks only; the last read `391e01e9…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
-<!-- One row per numbered lemma, proposition and theorem of the paper, in paper order, the main theorem last. The
-Lean file is the one the paper's \lean{…} tag names; "none" with "paper only" for a result the Lean does not cover.
-Add one sentence after the closing line only when the Lean states less than the paper. -->
 | Paper | Lean file | Proof |
 |---|---|---|
-| Lemma 2.1, Example lemma | `lean/Proof/ExampleLemma.lean` | proved |
-| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
+| Lemma 2, interlacing lists | `lean/Proof/RankOneInterlacing.lean`, `lean/Proof/DeterminantSecant.lean` | proved |
+| Lemma 3, master inequality | `lean/Proof/MatrixMaster.lean` | proved |
+| Lemma 4, finite word exchange | `lean/Proof/WordReduction.lean` | proved |
+| Theorem 1, every maximizer, up to permutation (and sign conjugation at a = −1) | none | paper only |
+| Theorem 1, the maximum and its attainment | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
 
-Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md).
+Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md). The paper proves more than the
+Lean states: it also finds every maximizer. The Lean checks the maximum, its attainment by every nearest block, and
+so the catalog's rank-two maximizer.
 
 ## Main results
 
-<!-- One bullet for each theorem in comparator.json, by its short name, strongest result first; at most one short
-paragraph after them, on definitions or on how the Lean form relates to the catalog's. -->
-Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `Result`; one line for each theorem Comparator checks.
+Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `NLA.SP08`; one line for each theorem Comparator checks.
 
-- `main_theorem`: 1 + 1 = 2 in ℝ.
+- `rank_two_maximizer`: for every `n ≥ 2` and `-1 ≤ a ∧ a < 1` there is a symmetric `B` with entries in `[a, 1]`,
+  `B.rank = 2` and every entry `a` or `1`, whose `spread` is at least that of every symmetric `A` with entries in
+  `[a, 1]`.
+- `exact_maximum`: every such `A` has `spread A hA ^ 2 ≤ maxSpreadSq n a`; a nearest integer `k` to `n / (3 + a)`
+  exists; and for every such `k`, `1 ≤ k < n` and `blockMatrix n a k` is symmetric, has entries in `[a, 1]`, rank 2
+  and `spread ^ 2 = maxSpreadSq n a`.
+
+`spread` is the supremum minus the infimum of the eigenvalues, which for n ≥ 2 are the largest and smallest.
+`maxSpreadSq n a` is 4n²/(3 + a) − (1 − a)(3 + a) dist(n/(3 + a), ℤ)², and `IsNearestInteger` compares with
+every integer, so at a tie both sizes count.
 
 ## How to check it
 
-<!-- Count the Challenge's lines of Lean code without comments or blank lines, then all its lines. Each command keeps
-its comment; the build comment gives the project's build time from the Verification run, and the negative control's
-comment the exact change it must reject. Add one line for a certificate only when the proof uses one. -->
-`lean/Challenge.lean` is the only file to trust: 7 lines of Lean code (30 with comments) that state the theorem.
-Everything else is checked by machine:
+`lean/Challenge.lean` is the only file to trust: 37 lines of Lean code (83 with comments) that define the
+entry box, the spread, the block matrix and the squared maximum, and state the two theorems. Everything else is
+checked by machine:
 
-    lake exe cache get && lake build         # about 9 s for the project after the cache
-    uv run scripts/check_boundary.py         # the one target, imports and axioms
-    bash scripts/run_comparator.sh           # Comparator; Linux, or LOCAL=1 on macOS
-    bash scripts/negative_control.sh         # must reject 1 + 1 = 3 in place of 1 + 1 = 2
+    lake exe cache get && lake build         # the project after the Mathlib cache
+    uv run scripts/check_boundary.py         # the two targets, imports and axioms
+    bash scripts/run_comparator.sh           # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
+    bash scripts/negative_control.sh         # must reject rank 3 in place of rank 2
 
-Further checks, each described in its README: [scripts/checks/](scripts/checks/README.md).
+Further controls: [scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
-<!-- One row per run whose records are saved in verification/, each naming one commit: `uv run scripts/record_run.py`
-runs the four checks on the last commit, saves the records and prints the row. A Palomar row once the
-result is registered, with its public registry link and UTC date (never the status link). The closing sentence names
-the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. Its
-check scripts are every file in scripts/ except check_records.py and record_run.py, which check and record only. -->
 Each check on record, with its revision and date; full records in [verification/](verification/).
 
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
-| 07be22b | v4.37.0-rc1 | 1,775 jobs, 8.5 s; peak 1.7 GiB | passed; only the three standard axioms | Lean kernel: passed, 8.7 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 15.5 s | 2026-12-16 |
-| 8664957 | v4.37.0-rc1 | 1,775 jobs, 3.5 s; peak 1.0 GiB | passed; only the three standard axioms | Lean kernel: passed, 6.8 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 14.8 s | 2026-12-16 |
-| 238d3bd | v4.37.0-rc1 | 1,775 jobs, 5.4 s; peak 1.6 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 10.1 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 17.2 s | 2026-12-18 |
-
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 238d3bd, so its
-runs cover every later commit.
 
 ## Novelty and audience
 
-<!-- Four parts, in this order. (1) "Before this proof the catalog listed <ID> as partially resolved; it now lists it
-as <status> (pull request #<n>)." (2) Only when formalization.yaml says the proof adapts or builds on a source: "The
-proof builds on <source, named as the paper names it>, cited in the paper; it makes no priority claim." (3) The AI
-disclosure, from "<model> constructs the proof." to "…has not been established.", word for word as in automation.notes
-in formalization.yaml and in the paper. (4) "The paper is for readers who
-know <…>." Earlier results belong in the opening paragraph. -->
-In a result repository: the catalog's status before and after, the sources the proof builds on, the AI disclosure,
-and who the paper is for.
+Before this proof the catalog listed SP-08 as partially resolved; it has not yet been submitted to the catalog.
+Earlier proofs covered a = −1, a strip of a near −1 in every order, and, with computer assistance, every order up to
+20 and the orders n ≥ 21 with 0 < a ≤ 43/50. This proof needs no computer search at any order. It builds on Holden's
+report and on Sahraneshinsamani's approach, both in the catalog and cited in the paper, and makes no priority claim.
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5 formalize it
+in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by
+human experts; the novelty of its ideas has not been established. It has been checked by AI agents; see
+[reviews/](reviews/README.md).
+The paper is for readers who know the spectral theorem, Cauchy interlacing and the Perron–Frobenius theorem.
 
 ## License
 
-<!-- Then one sentence for each ported library: its path here, its source and commit, its license, and that its
-notices are kept. -->
 Apache-2.0; see [LICENSE](LICENSE).

@@ -1,23 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+# Complete formalization of the maximum and its attainment; the classification is proved in the paper only.
 version: "v0.4"
 
 project:
-  name: "One plus one is two"
-  # The registry abstract, shown word for word: one paragraph, about 100 words.
-  #   1. "Let A be ...": the objects in one sentence, no result yet.
-  #   2. "Then ...": the result. Use notation only for the claim itself, naming
-  #      each symbol in the same clause; say everything else in words.
-  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
-  #      concrete values of the parameters.
-  #   4. Context: who asked, and the best earlier result.
-  #   Stay faithful to two sources: take symbols and terms from the problem as
-  #   posed, and claim exactly what the Lean statement proves. Spend a few words
-  #   on accuracy rather than round off; where the two sources differ, say how.
-  #   State the result only, not the paper or the proof method. While Lean steps
-  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
+  name: "Rank-two maximizers of spectral spread on an entry interval"
   description: >-
-    Placeholder: the abstract, following the comment above.
+    Let n ≥ 2 and −1 ≤ a < 1, and consider the real symmetric n × n matrices whose entries,
+    diagonal included, all lie in [a, 1]. Then the largest spread λmax − λmin among them is
+    attained by the matrix of ones with a k × k principal block of a's, for every integer k
+    nearest to n/(3 + a); that matrix has rank exactly two, and its squared spread is
+    4n²/(3 + a) − (1 − a)(3 + a)·dist(n/(3 + a), ℤ)². For example, n = 2 and a = 0 give k = 1,
+    the matrix with rows (0, 1) and (1, 1), and spread √5. Fallat and Xing conjectured a
+    rank-two maximizer; earlier proofs covered a = −1, a strip of a near −1, and, with computer
+    assistance, every n ≤ 20 and n ≥ 21 with 0 < a ≤ 43/50.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -25,47 +20,116 @@ project:
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.GM"]
-  msc2020: ["00A05"]
+  arxiv: ["math.SP", "math.CO"]
+  msc2020: ["15A18", "15A42", "15B57"]
 
+# Sources follow the paper's Context and credits. Arguments adapted below; no original-proof entry.
 sources:
-  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
-  # "other", and every other source "background" or "other"), or, with no original-proof entry,
-  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
-  # Write this list from the paper's Context paragraph: Palomar's review checks it against the paper.
-  # If the paper uses a source's arguments, that source "adapts", the paper "formalizes", and
-  # there is no original-proof entry.
-  - title: "Placeholder: the paper's title"
-    authors:
-      - "Ezzeri Esa"
-    type: "original-proof"
-    id: "Placeholder: this repository's GitHub URL"
-    location: "paper/paper.pdf and the Lean proof in this repository"
-    relationship: "other"
+  - title: "Rank-two maximizers of spectral spread on an entry interval"
+    authors: ["Ezzeri Esa"]
+    type: "manuscript"
+    id: "paper/paper.pdf in this repository"
+    location: "Theorem 1, its first two sentences; Sections 1-3"
+    relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
-  - title: "Principia Mathematica, Volume 1"
-    authors:
-      - "Alfred North Whitehead"
-      - "Bertrand Russell"
-    type: "other"
-    id: "Placeholder: an arXiv, DOI or catalog identifier"
-    location: "Proposition *54.43"
+      The Lean proves the maximum, its attainment by every nearest block and a rank-two maximizer
+      with entries in {a, 1}. The classification of all maximizers is a stronger paper claim.
+      GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and
+      Claude Opus 5.5 formalize it in Lean. The author directs the research, verification and
+      exposition. The proof has not been examined in depth by human experts; the novelty of its
+      ideas has not been established.
+  - title: "On the spread of certain normal matrices"
+    authors: ["S. M. Fallat", "Y. Xing"]
+    type: "article"
+    id: "doi:10.1080/03081087.2012.703189"
+    location: "The rank-two conjecture"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Placeholder: where the problem was posed, and how this source relates
-      to the formal statement.
+    note: "Source of the conjecture that a rank-two endpoint matrix maximizes the spread."
+  - title: "SP-08: Rank-two maximizers of spectral spread on an entry interval"
+    authors: ["Alex Townsend (catalog maintainer)"]
+    type: "other"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/eigenvalues-and-inverse-problems/SP-08"
+    location: "Problem statement and earlier results"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Supplies the question in the form the Lean states, with the diagonal free and existence only."
+  - title: "SP-08: Centered rank-two sign matrices"
+    authors: ["Sidney Holden"]
+    type: "report"
+    id: "OpenProblemsInNLA, references/holden-continuations-2026-09-13/SP-08/report.pdf"
+    location: "Section 4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "The paper's identity (4) and its nonpositive comparison follow Section 4 of this report; the paper derives both."
+  - title: "Perron–moment continuations for SP-08"
+    authors: ["Nima Sahraneshinsamani"]
+    type: "manuscript"
+    id: "https://github.com/snima/sp08-perron-moment-continuations/tree/9937d10b31801552228f964ac5ca938158b1b88c"
+    location: "The signed-threshold and Perron moment approach"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "The proof builds on its signed-threshold and Perron moment ideas; the paper derives every comparison."
+  - title: "SP-08 in dimension eight"
+    authors: ["Nima Sahraneshinsamani"]
+    type: "manuscript"
+    id: "https://github.com/snima/sp08-dimension-eight/tree/cf035d2d7ff9db0b0a16471891fe413bd59281ef"
+    location: "The case n = 8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier result for n = 8, cited in the paper's Context; not used in the proof."
+  - title: "Extremal eigenvalues of real symmetric matrices with entries in an interval"
+    authors: ["Xingzhi Zhan"]
+    type: "article"
+    id: "SIAM Journal on Matrix Analysis and Applications 27(3) (2005), 851-860"
+    location: "The maximum spread on symmetric intervals"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier result for a = -1, cited in the paper's Context; the paper proves this case again."
+  - title: "On the maximal spread of symmetric Bohemian matrices"
+    authors: ["N. J. Calkin", "R. M. Corless", "L. Gonzalez-Vega", "J. R. Sendra", "J. Sendra"]
+    type: "article"
+    id: "arXiv:2510.15919"
+    location: "The orders 2 to 7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier computer-assisted result for orders 2 to 7, cited in the paper's Context; not used in the proof."
+  - title: "The Fallat–Xing conjecture for symmetric matrices of small order"
+    authors: ["Oscar López-Alfonso"]
+    type: "manuscript"
+    id: "doi:10.5281/zenodo.24712110"
+    location: "The orders 8 to 20"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier computer-assisted result for orders 8 to 20, cited in the paper's Context; not used in the proof."
+  - title: "The Fallat–Xing conjecture for 0 ≤ a ≤ 0.86 in every order"
+    authors: ["Oscar López-Alfonso"]
+    type: "manuscript"
+    id: "doi:10.5281/zenodo.24731131"
+    location: "The orders n >= 21 with 0 < a <= 43/50"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier computer-assisted result for n >= 21 and 0 < a <= 43/50, cited in the paper's Context; not used."
 
 status:
   scope: >-
-    Placeholder: exactly what is proved, and what remains open.
+    Complete: for every n >= 2 and -1 <= a < 1, the maximum spread over real symmetric
+    n x n matrices with every entry, diagonal included, in [a, 1]; its exact square; its
+    attainment by the block matrix for every nearest block size, rounding ties included; and a
+    maximizer of rank exactly two with entries in {a, 1}. The proof library and Solution have
+    zero holes; Challenge's two intentional statement holes are excluded from these counts.
+    The paper also classifies every maximizer; that is not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Result.main_theorem"
+    - declaration: "NLA.SP08.rank_two_maximizer"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP08.exact_maximum"
       file: "lean/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,34 +138,79 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra"]
+      framework: "Codex"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        GPT 6.3 Astra wrote the proof locally, with exact symbolic and numerical sanity checks in
+        Python; no machine case list enters the proof.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        The agent was given the catalog problem, its own earlier argument, which relied on outside
+        computer searches, and the goal of a proof with no search.
+    - method: "agent"
+      models: ["GPT 6.1 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        A fresh GPT 6.1 Sol read the 24-page draft line by line from frozen copies, with exact and
+        numerical checks in Python. A second GPT 6.1 Sol session wrote the Lean statement and the
+        first five Lean blocks (the reductions, the symmetric interval and the support library).
+        Builds ran under a local guard with a two-hour limit and an 8 GiB memory cap.
+      prompting_notes: >-
+        The reviewer received the draft, its review guide and the question. The Lean agent received
+        the reviewed draft, the expanded review and this repository's conventions; its statement
+        was reviewed and approved before any proof work.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 completed the Lean proof in blocks 6 to 12: the nonpositive branch, the
+        positive branch and the assembly, each block checked by full builds, axiom audits and
+        NanoDa under the same guard.
+      prompting_notes: >-
+        Each block began from the previous progress report and the expanded review; any defect in
+        the written proof was to be recorded and stopped for review, and none was found.
   notes: >-
-    Placeholder: who did what, human and AI.
+    The Lean proof follows the reviewed paper's case split; BLUEPRINT.md maps each step to its
+    files and declarations. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by
+    line. GPT 6.1 Sol and Claude Opus 5.5 formalize it in Lean. The author directs the research,
+    verification and exposition. The proof has not been examined in depth by human experts; the
+    novelty of its ideas has not been established. No human expert has reviewed the proof.
 
 fidelity:
   divergences: >-
-    Placeholder: every way the Lean statement differs from the source
-    statement, or "none".
+    (1) The Lean statement says less than the paper: it omits the classification of all
+    maximizers. (2) The spread is the supremum minus the infimum of the eigenvalue range; for
+    n >= 2 these are the largest and smallest eigenvalues. (3) Real symmetric is stated as
+    IsHermitian over the reals, which is the same condition. (4) The distance to the integers
+    is |x - round x|, which does not depend on the rounding convention at ties. The catalog's
+    entry box, with the diagonal free, its rank-two condition and its entries in {a, 1} are
+    used as written.
 
 review:
   status: "agent-reviewed"
-  # The reviewers named in reviews/, each once, and no one else.
   reviewers:
-    - "Placeholder"
+    - "GPT 6.1 Sol"
   notes: >-
-    Placeholder: what was reviewed, by whom, and which checks passed.
+    reviews/ holds an independent line-by-line review of the written proof by GPT 6.1 Sol, which
+    found the maximum, its attainment and the classification correct with no issue, together
+    with its expanded derivations, its computations and a byte-for-byte copy of the revision it
+    read. reviews/README.md lists every change to the paper since. The Lean proof was rebuilt
+    from a clean copy, and the axioms of both targets printed, by Claude Opus 5.5. No human
+    expert has reviewed the proof.
 
 alignment:
-  namespace: "Result"
+  namespace: "NLA.SP08"
   statements:
-    - source: "Placeholder: the source statement"
-      lean: "Result.main_theorem"
+    - source: "OpenProblemsInNLA SP-08, problem statement"
+      lean: "NLA.SP08.rank_two_maximizer"
       module: "Solution"
-      status: "proved"
+      status: "completed"
       note: >-
-        Placeholder: how the Lean theorem matches the source.
+        Existence of a rank-two maximizer with entries in {a, 1}, for every n >= 2 and
+        -1 <= a < 1, over the full entry box including the diagonal.
+    - source: "Paper, Theorem 1, first two sentences"
+      lean: "NLA.SP08.exact_maximum"
+      module: "Solution"
+      status: "completed"
+      note: >-
+        The exact squared maximum, a nearest block size in [1, n - 1], and attainment by the
+        block matrix for every nearest size; see fidelity.divergences (1).

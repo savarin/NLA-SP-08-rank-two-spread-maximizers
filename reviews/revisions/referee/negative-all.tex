@@ -1,0 +1,422 @@
+\section{Nonpositive lower endpoints}\label{sec:negative}
+Assume $-1<a\le0$, so $1\le\beta<2$ and $0<\gamma\le1$.
+By the two-clique comparison we may assume at least one edge from
+$F$ to a looped vertex. If all rows on $F$ coincide and each looped
+clique has uniform adjacency to $F$, the cut restriction excludes
+joining $F$ to all looped vertices. In this uniform case there must
+be two cliques, one joined to $F$ and one separate. The preceding
+three-type comparison rules this out. The remaining alternatives are
+\begin{itemize}
+\item There are two looped cliques and some vertex of $F$ is adjacent
+to one vertex but not another of the same clique (a mixed incidence).
+\item Two rows on $F$ differ and the first alternative does not apply.
+\end{itemize}
+Indeed, when the rows on $F$ coincide and there is only one clique,
+a neighbor of $F$ would be a universal vertex, contradicting the cut
+restriction. Throughout we may choose the Perron vector of $H$ supported
+on a single component attaining the spectral radius.
+\subsection{Two interlacing lists}
+We first give a general comparison. It only requires $\beta>0$,
+binary symmetric $H$, and positive numbers $l,u,p$ such that
+$l,-u$ are the extreme eigenvalues of $A/\beta=J/\beta-H$
+and $p$ is the Perron root of $H$. Put
+\[
+ z=l-u,\qquad q=n/\beta-z,\qquad \delta=q-p,\qquad
+ m=\tr H^2=\mathbf 1^\top H\mathbf 1,\qquad R=m-p^2 .
+\]
+Choose a unit nonnegative Perron vector $w$ and put $v=(\mathbf 1^\top w)^2$,
+so that $v\ge p$ by $H\le J$ entrywise.
+Write $h_i$ for the eigenvalues of $H$ with one copy of $p$ removed,
+and $s_i$ for the eigenvalues of $-A/\beta$ after removing $u,-l$.
+We adjoin one zero to \emph{each} of these lists to avoid endpoint
+conventions. Let $b_+$ and $-b_-$ be the largest and smallest entries
+of the augmented $h$ list. Put
+\[
+ d=b_+-b_--\delta,\qquad
+ \rho=R-b_+^2-b_-^2,\qquad \tau=\sum_i s_i^2 .
+\]
+Thus $\tau$ measures the spectrum omitted in computing the spread,
+in units of $\beta^2$.
+
+\begin{lemma}\label{lem:lists}
+One has $-b_-\le\delta,d\le b_+$, and
+\begin{align}
+ \tau&\ge d^2+\rho,\label{eq:tau}\\
+ \beta(p+l)(p-u)(p-d)&\ge v(p-b_+)(p+b_-).\label{eq:secant}
+\end{align}
+\end{lemma}
+\begin{proof}
+For two interlacing lists
+$x_1\ge y_1\ge x_2\ge\cdots\ge y_{k-1}\ge x_k$
+put $r_0=\sum x_i-\sum y_i$. Then $x_k\le r_0\le x_1$,
+and for $P\ge x_1$,
+\[
+ \sum x_i^2\ge r_0^2+\sum y_i^2,\qquad
+ \prod(P-x_i)\le(P-r_0)\prod(P-y_i).
+\]
+Indeed replace $x_1,x_2$ by $y_1$ and $x_1+x_2-y_1$.
+The sum is preserved, the sum of squares drops by
+$2(x_1-y_1)(y_1-x_2)$, and the product of the corresponding
+two factors increases by $(x_1-y_1)(y_1-x_2)$.
+Set aside $y_1$ and continue with the shorter interlacing lists.
+The survivor is $r_0$, giving the assertions also for ties.
+
+By rank-one interlacing of $H$ and $H-J/\beta$, in decreasing order
+we have $p\ge u$ and
+\[
+ b_+=h_1\ge s_1\ge h_2\ge\cdots\ge s_{n-1}\ge h_n=-b_- .
+\]
+Inserting a common zero preserves interlacing, since the numbers
+of entries above any level in the two lists still differ by zero
+or one in the same direction. By traces $\sum h_i-\sum s_i=\delta$.
+Thus $\delta$ lies between the stated bounds. Now the $s$ list
+interlaces with the shorter $h$ list obtained by removing its two
+ends. This time the difference of sums is $d$, and the shorter list
+has sum of squares $\rho$. This proves the bounds on $d$ and
+\eqref{eq:tau}, and also gives
+\[
+ \prod_i(p-s_i)\le(p-d)\prod_{i=2}^{n-1}(p-h_i).
+\]
+
+If $p=b_+$ then \eqref{eq:secant} follows by nonnegativity.
+Otherwise $p$ is simple. Evaluate the determinant of $pI+A/\beta$
+in an orthonormal eigenbasis of $H$ beginning with $w$. This gives
+\[
+ (p-u)(p+l)\prod_i(p-s_i)=\frac v\beta\prod_i(p-h_i).
+\]
+Both sides include the same extra factor $p$ from the padding.
+Indeed the diagonal part $pI-H$ has first entry zero, so the only
+surviving contribution from the rank-one update in the determinant
+is its first diagonal entry times the remaining diagonal product.
+Using the preceding product bound and cancelling positive factors
+proves \eqref{eq:secant}.
+\end{proof}
+
+In particular $q=p+\delta\ge p-b_-\ge0$, since the spectral radius
+of $H$ is $p$. Set
+\[
+ t=m-q^2,\qquad L=(\gamma t+\beta\tau)/2,\qquad h=q-n/c.
+\]
+We use two identities, obtained from
+$l^2+u^2=\tr (A/\beta)^2-\tau=n^2/\beta^2-\gamma m/\beta-\tau$.
+First, substituting $2lu=l^2+u^2-z^2$ gives
+\begin{equation}\label{eq:product}
+ \beta(p+l)(p-u)=L+p^2+\gamma p\delta+\delta^2-n\delta .
+\end{equation}
+Second, using $s(A)^2/\beta^2=2(l^2+u^2)-z^2$ gives
+\begin{equation}\label{eq:deficit}
+ \Delta=c h^2+4L=c h^2+2\gamma t+2\beta\tau .
+\end{equation}
+
+\begin{lemma}\label{lem:mainineq}
+Write
+\[
+ \begin{gathered}
+ x=d/p,\qquad M=1+\gamma-\gamma x,\qquad \alpha=2\gamma(1-x)/M,\\
+ G=\frac{(1-x)(1+\gamma x)}{M},\qquad W=(v-p)\frac{(p-b_+)(p+b_-)}p.
+ \end{gathered}
+\]
+In particular $M\ge1$ and $W\ge0$. Then
+\begin{align}
+ \Delta&\ge c(h-\alpha\delta)^2+\frac4M(B+\gamma W),
+       \label{eq:mainineq}\\
+ B&=\frac\beta2\tau+\frac\gamma2(d^2+\rho)
+                    -\gamma d\delta+\gamma G\delta^2.\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+Put $D=(b_+-\delta)(b_-+\delta)$ and use
+$(p-b_+)(p+b_-)=(p-\delta)(p-d)-D$ together with
+\eqref{eq:product} in \eqref{eq:secant}.
+Subtracting the contribution of $p$ in $v=p+(v-p)$ and using
+$2D=t+2p\delta-d^2-\rho$ gives
+\[
+ (p-d)L\ \ge\
+ (p-d)\big[(n-cq)\delta+(c-1)\delta^2\big]
+     -pd\delta-\frac p2(t-d^2-\rho)+pW .
+\]
+Multiply by $\gamma$ and add $pL=p(\gamma t+\beta\tau)/2$.
+The $t$ terms cancel. Divide by $pM$ and substitute the result into
+\eqref{eq:deficit}. Completing the square in $h$ leaves the stated
+coefficient of $\delta^2$, since
+$(c-1)M-c\gamma(1-x)=1+\gamma x$.
+\end{proof}
+
+\subsection{Small compressions}
+A looped vertex and its unlooped neighbor give $p\ge(1+\sqrt5)/2$
+and $b_-\ge(\sqrt5-1)/2$ by interlacing.
+If the rows on $F$ differ, take two vertices there and a third
+distinguishing them. On these three vertices $S$ has a $J_2$ block,
+last column beginning with $1,-1$ in some order, and last diagonal
+entry $-1$. Its eigenvalues are $2,1,-2$. Since
+$A/\beta=S/2+\gamma J/(2\beta)$,
+\begin{equation}\label{eq:twoF}
+ \lambda_2(A/\beta)\ge1/2,\qquad \tau\ge1/4
+\end{equation}
+with the eigenvalues in descending order.
+
+Suppose instead, or in addition, that we have the first alternative.
+Take a pair in one clique distinguished by a vertex of $F$, one
+vertex of the other clique and that vertex of $F$, in that order.
+Up to permutation the induced array of $H$ is
+\[
+ H_z=\begin{pmatrix}
+ 1&1&0&1\\ 1&1&0&0\\ 0&0&1&z\\ 1&0&z&0
+ \end{pmatrix},\qquad z=0,1 .
+\]
+In these local formulas $z$ denotes this binary entry.
+Here $p\ge2$ and $b_+\ge1$ by the two cliques.
+The two characteristic polynomials $\det(xI-H_z)$ are respectively
+\[
+ (x-1)(x^3-2x^2-x+1),\qquad x^4-3x^3+4x-1.
+\]
+Each has one negative and three positive roots, since the determinant
+is negative and at least two eigenvalues are positive. At least two
+roots are at least $1$ by interlacing. Substitution of $.55$ and $.26$
+respectively gives negative values, so the third positive eigenvalue
+exceeds the indicated number. In particular
+\begin{equation}\label{eq:rho}
+ \rho>(.55)^2\quad(z=0),\qquad \rho>(.26)^2\quad(z=1).
+\end{equation}
+
+Let $T=J_4/\beta-H_z$. The two middle eigenvalues alone give
+\begin{equation}\label{eq:mixbound}
+ \beta\tau+\gamma h_0>c(1+\gamma)/8,\qquad
+ h_0=\begin{cases}.29&z=0,\\ .058&z=1.\end{cases}
+\end{equation}
+Here is the verification. Put $g=\gamma$ locally. The polynomials
+$P_z(x)=\beta\det(xI-T)$ are
+\begin{align*}
+ P_0(x)&=D(x)+g(-x^4-3x^3-x^2+2x+1),\\
+ P_1(x)&=D(x)+g(-x^4-3x^3+4x+1),\\
+ D(x)&=2x^4+2x^3-3x^2-2x .
+\end{align*}
+There are two positive and two negative eigenvalues. Indeed the determinant
+is $g/\beta>0$ and the extreme eigenvalues are above $1$ and at most $-1$,
+respectively. The upper extreme follows by testing on indices $1,2,4$ with
+$(-1,1,2)$, an eigenvector for $S/2$ there of eigenvalue $1$ with nonzero
+sum, and adding $\gamma J/(2\beta)$. For the lower extreme use rank-one
+interlacing with $-H_z$, since $H_z$ has two eigenvalues at least one.
+
+We bound the positive middle eigenvalue below by $u_0$ and the negative one
+above by $-v_0$, with
+\[
+\begin{array}{c|cc}
+ z &u_0&v_0\\\hline
+ 0&2g/5&11/20\\
+ 1&g(1+g)/2&1/2-g/5 .
+\end{array}
+\]
+Since both test points lie strictly between the extreme roots, we need
+only $P_z(u_0),P_z(-v_0)\ge0$. For $z=0$ the two values are
+\[
+ \frac g{625}(125+200g-20g^2-88g^3-16g^4),\qquad
+ \frac{6842+819g}{160000},
+\]
+both positive as $20+88+16<125$. For $z=1$ they are
+\begin{gather*}
+ \frac{g^2(1-g)}{16}
+ (g^6+3g^5+7g^4+13g^3+12g^2+16g+4),\\
+ \frac1{10000}
+ (1250-3875g+3300g^2+1040g^3-48g^4-16g^5).
+\end{gather*}
+The quadratic in the second line has negative discriminant and
+the higher-degree terms sum to a nonnegative number.
+
+Interlacing in the full matrix now gives $\tau\ge u_0^2+v_0^2$.
+The difference $\beta(u_0^2+v_0^2)+g h_0-c(1+g)/8$ is respectively
+\[
+ \frac{142-155g+78g^2-64g^3}{400},\qquad
+ \frac{250-967g+655g^2+710g^3-250g^5}{1000}.
+\]
+The first numerator is at least $142-155g+14g^2\ge1$.
+The second is convex since $1310+4260g-5000g^3\ge570$.
+Its tangent at $9/20$ is $(8215g+20537)/3200>0$.
+This proves \eqref{eq:mixbound}.
+
+\subsection{A necessary inequality for a maximizer}
+We may assume $\delta>0$. Otherwise $0\le q\le p$ and $t\ge R$.
+The two-by-two matrix of a loop and an unlooped neighbor gives
+$R\ge(3-\sqrt5)/2>3/8$ by interlacing. If the rows on $F$ differ,
+\eqref{eq:deficit} and \eqref{eq:twoF} give
+$\Delta\ge3\gamma/4+\beta/2>c/4$. In the first alternative
+$R\ge b_+^2\ge1$, so \eqref{eq:deficit} and \eqref{eq:mixbound}
+give $\Delta\ge2\gamma+2\beta\tau>c/4$. Both contradict \eqref{eq:violation}.
+
+Also $x=d/p<1/2$. Otherwise $d\ge p/2$, so
+$d-\delta=2d-b_++b_-\ge b_-$. As $G\ge0$ and $\tau\ge d^2$,
+\[
+ B\ge d^2-\gamma d\delta\ge d b_-\ge1/2
+\]
+by the two-vertex bounds on $p,b_-$. But $cM/16\le9/32$
+in this range, contradicting \eqref{eq:mainineq}.
+
+Write $d_\pm=\max(\pm d,0)$. By \eqref{eq:mainineq} maximality requires
+\begin{equation}\label{eq:necessary}
+ \beta\tau+\gamma[\rho+(\delta-d_+)^2+d_-^2+2W]
+ \ \le\ 2(B+\gamma W)\le\frac{c(1+\gamma-\gamma d/p)}8.
+\end{equation}
+For $0\le x<1/2$ use $G\ge1/2$ (after clearing $M$ the difference
+is affine in $\gamma$ and nonnegative at $0,1$).
+For $x<0$ use $\delta\le p$ and $G-x=(1-2x)/M\ge1/2$.
+
+The first alternative is now excluded. Since $p\ge2$ there,
+$\rho-(c/(16p))^2>h_0$ by \eqref{eq:rho} for both values of $z$
+(the subtracted square is at most $9/1024$).
+Use $d_-^2+cd/(8p)\ge-(c/(16p))^2$ to see that
+\eqref{eq:necessary} contradicts \eqref{eq:mixbound}.
+Thus for the remainder the rows of $F$ differ and the first
+alternative does not apply.
+
+\subsection{What the two interlacing lists force}
+For $d\ge0$ we claim
+\begin{equation}\label{eq:interlace}
+ \tau+\rho\ge d^2+2\rho+2(1/2+d)(1/2-\sqrt\rho)_+
+ \ge
+ \begin{cases}
+ 3/8+d/2+d^2/2&0\le d\le1/2,\\
+ d^2+1/2&d\ge1/2.
+ \end{cases}
+\end{equation}
+Here and below $u_+=\max(u,0)$. Since $\delta>0$ we have $b_+>0$,
+and also $b_->0$. Write the eigenvalues of $-H$ in decreasing order
+as $b_-,z_1,\ldots,z_{n-3},-b_+,-p$ (omit both padding zeros), and the middle eigenvalues
+of $A/\beta$ as $t_1,\ldots,t_{n-2}$ in decreasing order.
+Rank-one interlacing gives $t_i\ge z_i\ge t_{i+1}$.
+The sums of squares are $\rho$ for the $z_i$ and $\tau$ for the $t_i$.
+By the traces $\sum t_i-\sum z_i=-d$.
+Let $\lambda=t_1\ge1/2$ by \eqref{eq:twoF}. The differences
+$a_i=z_i-t_{i+1}\ge0$ sum to $\lambda+d$, so for $d\ge0$ the
+list of $z_i$ cannot be empty. Then
+$z_i\le\sqrt\rho-\sum_{j<i}a_j$ by interlacing. Consequently
+\[
+ \tau-\rho
+ =\lambda^2+\sum_i(a_i^2-2z_i a_i)
+ \ge\lambda^2+(\lambda+d)^2-2\sqrt\rho(\lambda+d)
+ =d^2+2(\lambda+d)(\lambda-\sqrt\rho).
+\]
+Combine with $\tau\ge d^2+\rho$ from \eqref{eq:tau}. Minimizing the
+resulting lower bound for $\tau+\rho$ over $\sqrt\rho\ge0$ gives
+\eqref{eq:interlace}, with minimizer $\min(1/2,(1/2+d)/2)$.
+
+If $d\ge1/2$ this gives $\tau+\rho\ge3/4$.
+Since $\tau\ge1/4$ and $\beta=2(1-\gamma)+\gamma$, the left side of
+\eqref{eq:necessary} is at least $(1-\gamma)/2+3\gamma/4$,
+which is at least $c(1+\gamma)/8$ by comparison at $\gamma=0,1$.
+For $d\ge1/2$ the right side of \eqref{eq:necessary} is strictly
+less than $c(1+\gamma)/8$, so $d<1/2$. Also if $d<0$ and $\delta\ge.9$, then
+\[
+ \beta\tau+\gamma[\rho+\delta^2+d^2+2W+cd/(8p)]
+ \ge\beta/4+\gamma\big(.81-(15/128)^2\big)
+ >c(1+\gamma)/8 .
+\]
+Use $1/p<5/8$ and compare endpoints again.
+This excludes that case as well.
+
+Suppose first that the chosen Perron component is a clique.
+Another looped clique exists since $F$ has neighbors.
+No vertex of $F$ distinguishes two of its vertices, since the
+chosen clique is isolated and otherwise gives the first alternative
+with $z=0$. Thus all vertices of that other clique have the same
+nonempty set of neighbors in $F$. That component has exactly two
+nonzero eigenvalues, one of each sign, by its compression on the
+clique and its independent neighbors. Thus $\rho=0$ and
+$d+\delta=b_+-b_-$ equals the size of the other clique.
+In particular $d<0$ is already excluded since it would imply
+$\delta>1$. For $0\le d<1/2$, \eqref{eq:interlace} with $\rho=0$ gives
+\[
+ \tau+(\delta-d)^2\ge d^2+d+1/2+(1-2d)^2\ge21/20>3/4 .
+\]
+Since $\gamma>0$, this gives a strict contradiction to
+\eqref{eq:necessary} by the same interpolation as for $d\ge1/2$.
+
+\subsection{The cost of a nonclique}
+The chosen Perron component is therefore a nonclique. Put $\omega=4/9$.
+We claim $p(v-p)\ge p/(p+2)>\omega$.
+
+For the first bound put $z_i=pw_i/\sqrt v$. The eigenvector equation
+gives $0\le z_i\le1$. We have
+\[
+ \sum_i z_i=p,\quad \sum_i z_i^2=p^2/v,\quad
+ \sum_i z_i(1-z_i)=p-p^2/v,\quad
+ p(v-p)=\frac vp\sum_{H_{ij}=0}z_i z_j.
+\]
+Here the missing-pair sum is $p^2-z^\top H z=p^2-p\sum_i z_i^2$.
+If $p(v-p)<p/(p+2)$ then $v<p+1/(p+2)$, hence
+$\sum_i z_i(1-z_i)=p-p^2/v<p/(p+1)^2$.
+Every $z_i$ is either below $1/(p+1)$ or above $p/(p+1)$.
+Some vertex is in the latter class, as otherwise the sum would be
+at least $p^2/(p+1)$. All pairs in that class, including loops, must
+be edges. Indeed the total weight of the missing ordered pairs is
+\[
+ \sum_{H_{ij}=0} z_i z_j
+ =p\sum_i z_i(1-z_i)<p^2/(p+1)^2,
+\]
+whereas even a single missing pair of vertices in the latter class
+would have weight greater than $p^2/(p+1)^2$.
+A vertex in the smaller class cannot be adjacent to one in the
+larger class, as the eigenvector equation would then give $pz_i>p/(p+1)$.
+The larger class is consequently a whole connected component. Its
+positive coordinates put it in the chosen component, contradicting
+our assumption that this component is a nonclique. This proves the
+first bound, and the second follows from $p>8/5$.
+
+Put $u_0=1/p<5/8$. We will keep the term in $\tau$ in the next
+calculation. From the definitions,
+\[
+ 2b_+b_-=2p\delta+t-\rho-d^2-2d\delta,\qquad
+ \gamma t\le c/8-\beta\tau
+\]
+by \eqref{eq:deficit}. First use nonnegativity of
+$(p-b_+)(p+b_-)$ to insert $\omega$ in $W$. Substituting the last
+two relations into the expansion
+\[
+ 2\gamma W\ge2\gamma\omega
+ \big[1-(d+\delta)u_0-b_+b_-u_0^2\big]
+\]
+and using $\rho\ge0$ and $\tau\ge1/4$, we get
+\begin{align}
+ 2\gamma W&\ge\gamma A_0+\omega u_0^2(\beta/4-c/8),
+ \label{eq:W}\\
+ A_0&=2\omega[1-(d+2\delta)u_0]
+       +\omega u_0^2(d^2+2d\delta).\notag
+\end{align}
+
+For $d<0$ we have $\delta<.9$. In
+$A_0+cdu_0/8$ all terms containing $d$ together contribute a
+nonnegative amount, since
+$2\omega(1-\delta u_0)> 2(4/9)(1-.9\cdot5/8)>3/8$.
+Complete the square in $\delta$ in \eqref{eq:necessary}, using
+\eqref{eq:W}. Subtracting the rightmost quantity there from the
+leftmost gives at least
+\[
+ \beta/4-c(1+\gamma)/8+2\gamma\omega
+   +u_0^2\big[\omega(\beta/4-c/8)-4\gamma\omega^2\big].
+\]
+This is positive. It is concave in $\gamma$ and at zero is at
+least $1/4$. At one it is smallest at $u_0=5/8$ and there equals
+$607/10368$.
+
+For $0\le d<1/2$ use \eqref{eq:interlace}, \eqref{eq:W} and
+$\tau\ge1/4$. The same difference is at least
+\begin{align*}
+ E_0={}&(1-\gamma)/2+
+ \gamma\big[3/8+d/2+d^2/2+(\delta-d)^2+A_0\big]\\
+ &+\omega u_0^2(\beta/4-c/8)
+        -c(1+\gamma-\gamma du_0)/8 .
+\end{align*}
+Again $E_0$ is concave in $\gamma$ and positive at zero.
+At $\gamma=1$ it decreases in $u_0\in[0,5/8]$. Indeed the difference
+quotient of the quadratic $A_0+3du_0/8$ between two such values,
+writing $\bar u$ for their midpoint, is
+\[
+ d(3/8-2\omega+2\omega \bar u d)-4\omega\delta(1-\bar u d)<0
+\]
+and the remaining quadratic term also decreases.
+At $u_0=5/8$, completing the square at $\delta=(119d+80)/144$
+gives
+\[
+ E_0\ge(20543d^2-15332d+3806)/20736>0
+\]
+by the negative discriminant. This is the final contradiction to
+\eqref{eq:necessary}, establishing the theorem for $-1<a\le0$.

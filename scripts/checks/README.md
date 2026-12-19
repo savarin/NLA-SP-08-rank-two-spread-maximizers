@@ -7,4 +7,5 @@ check fails. The paper cites a numerical check only as evidence, by its path. Gi
 every extra file in `scripts/` (such as a build helper CI needs), one line below: its name and what it
 does.
 
-Placeholder: the example result needs none.
+- `ProofAudit.lean`: prints the axioms of all 1,046 completed declarations under `lean/Proof/`; run it with
+  `lake env lean scripts/checks/ProofAudit.lean`. Each must list only `propext`, `Classical.choice` and `Quot.sound`.
