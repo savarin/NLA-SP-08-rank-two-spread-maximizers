@@ -62,6 +62,10 @@ Each check on record, with its revision and date; full records in [verification/
 
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
+| b8b78f2 | v4.37.0-rc1 | 7,111 jobs, 184 s; peak 5.2 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 89 s; peak 3.7 GiB | baseline accepted; rank 3 in place of rank 2 rejected, 161 s | 2026-12-19 |
+
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since b8b78f2, so its runs
+cover every later commit.
 
 ## Novelty and audience
 
