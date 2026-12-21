@@ -69,15 +69,15 @@ cover every later commit.
 
 ## Novelty and audience
 
-Before this proof the catalog listed SP-08 as partially resolved; it has not yet been submitted to the catalog.
-Earlier proofs covered a = −1, a strip of a near −1 in every order, and, with computer assistance, every order up to
-20 and the orders n ≥ 21 with 0 < a ≤ 43/50. This proof needs no computer search at any order. It builds on Holden's
-report and on Sahraneshinsamani's approach, both in the catalog and cited in the paper, and makes no priority claim.
-GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5 formalize it
-in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by
-human experts; the novelty of its ideas has not been established. It has been checked by AI agents; see
-[reviews/](reviews/README.md).
-The paper is for readers who know the spectral theorem, Cauchy interlacing and the Perron–Frobenius theorem.
+Before this proof the catalog listed SP-08 as partially resolved; it now lists it as Lean verified (pull request
+#465). Earlier proofs covered a = −1, a strip of a near −1 in every order, and, with computer assistance, every
+order up to 20 and the orders n ≥ 21 with 0 < a ≤ 43/50. This proof needs no computer search at any order. It builds
+on Holden's report and on Sahraneshinsamani's approach, both in the catalog and cited in the paper, and makes no
+priority claim. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus
+5.5 formalize it in Lean. The author directs the research, verification and exposition. The proof has not been
+examined in depth by human experts; the novelty of its ideas has not been established. It has been checked by AI
+agents; see [reviews/](reviews/README.md). The paper is for readers who know the spectral theorem, Cauchy
+interlacing and the Perron–Frobenius theorem.
 
 ## License
 
