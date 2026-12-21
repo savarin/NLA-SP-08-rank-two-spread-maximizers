@@ -1,6 +1,6 @@
 # Blueprint
 
-How the Lean proof in `lean/` follows the paper, `paper/paper.tex`. The statement in `lean/Challenge.lean` was
+How the Lean proof in `lean/` follows the paper, `paper/preprint.tex`. The statement in `lean/Challenge.lean` was
 approved on 15 December 2026; since then only its header has changed, moving the copyright before `module`, and
 its definitions and theorem types are as approved.
 

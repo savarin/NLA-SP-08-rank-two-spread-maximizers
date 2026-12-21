@@ -12,7 +12,7 @@ For n = 2 and a = 0, k = 1: the matrix with rows (0, 1) and (1, 1) has eigenvalu
 
 | Part | State |
 |---|---|
-| Paper | final, 24 pages (`paper/paper.tex`, SHA-256 `c85dbe65…`). No human review. AI checks only; the last read `391e01e9…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 24 pages (`paper/preprint.tex`, SHA-256 `ea790355…`). No human review. AI checks only; the last read `391e01e9…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 

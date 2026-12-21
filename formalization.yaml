@@ -28,7 +28,7 @@ sources:
   - title: "Rank-two maximizers of spectral spread on an entry interval"
     authors: ["Ezzeri Esa"]
     type: "manuscript"
-    id: "paper/paper.pdf in this repository"
+    id: "paper/preprint.pdf in this repository"
     location: "Theorem 1, its first two sentences; Sections 1-3"
     relationship: "formalizes"
     author_endorsement: "participated"
