@@ -18,7 +18,7 @@
 \newcommand{\leantwo}[2]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1}, \texttt{lean/#2}}\par}
 
 \title{Rank-two maximizers of spectral spread on an entry interval}
-\date{Preprint, 19 December 2026. Not peer reviewed.}
+\date{Preprint, 24 December 2026. Not peer reviewed.}
 \subjclass[2020]{15A18, 15A42, 15B57}
 \keywords{spectral spread, symmetric matrices, rank two, interlacing, Fallat--Xing conjecture}
 
@@ -29,7 +29,7 @@ Fix $n\ge2$ and $-1\le a<1$. Among real symmetric $n\times n$ matrices whose ent
 lie in $[a,1]$, the spread $\lambda_{\max}-\lambda_{\min}$ is largest for the matrix of ones with a
 principal $k\times k$ block of $a$'s, $k$ a nearest integer to $n/(3+a)$. This matrix has rank two, so a
 conjecture of Fallat and Xing holds in every order; we also find every maximizer. Earlier proofs covered
-$a=-1$, a strip of $a$ near $-1$, and, with computer-assisted proofs, every order up to $20$ and the
+$a=-1$, $a=0$ when $3\mid n$, a strip of $a$ near $-1$, and, with computer-assisted proofs, every order up to $20$ and the
 orders $n\ge21$ with $0<a\le43/50$. This proof uses no search: interlacing handles
 $-1<a\le0$, and two values of a resolvent with a finite exchange of runs handle $0<a<1$. Lean checks
 the maximum and its attainment.
@@ -52,7 +52,9 @@ Sendra and Sendra~\cite{calkin-corless} proved the conjecture for $2\le n\le7$ b
 resultants. Holden~\cite{holden} proved it for $-1\le a\le-1+(1+\sqrt2)/n^2$ in every order, and
 Sahraneshinsamani~\cite{sahraneshinsamani-eight} for $n=8$. L\'opez-Alfonso proved it for
 $8\le n\le20$~\cite{lopez-alfonso-small} and for $n\ge21$ with $0<a\le43/50$~\cite{lopez-alfonso-large},
-both computer-assisted. The question is SP-08 of the catalog Open Problems in Numerical Linear
+both computer-assisted. Biborski~\cite[Theorem~5]{biborski} had shown that every maximizer has its
+entries in $\{a,1\}$, and Lu and Urschel~\cite{lu-urschel} had settled $a=0$ when $3\mid n$.
+The question is SP-08 of the catalog Open Problems in Numerical Linear
 Algebra~\cite{catalog}, which asks for the existence of a rank-two maximizer only.
 
 Theorem~\ref{thm:main} below answers the question for every $n\ge2$ and $-1\le a<1$ at once, with no

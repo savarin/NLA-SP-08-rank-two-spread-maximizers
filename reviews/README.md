@@ -35,3 +35,7 @@ body against the three reviewed sources finds only these changes:
 On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
 `paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 19 December 2026. Not peer reviewed." Audits
 name the paper by its old file name.
+
+On 24 December 2026 the context gained one sentence citing Biborski's endpoint theorem and Lu and Urschel's case
+a = 0, the abstract's list of earlier proofs gained that case, and page one's date became 24 December 2026; the
+mathematics is unchanged.

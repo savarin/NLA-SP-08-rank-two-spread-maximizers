@@ -2,7 +2,7 @@
 
 *Rank-two maximizers of spectral spread on an entry interval*
 
-A preprint dated 19 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 24 pages.
+A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 24 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -32,7 +32,7 @@ A preprint dated 19 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 24 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `ea790355…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `7b8bdd25…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 
