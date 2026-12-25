@@ -13,8 +13,8 @@ A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
   abstract).
 - **The angle.** No search over orders or endpoint matrices: interlacing handles −1 < a ≤ 0 (Section 2); for
   0 < a < 1, two values of a resolvent reduce the graph of entries equal to a to a few simple shapes (Section 3).
-  The proof builds on Sahraneshinsamani's signed-threshold and Perron moment approach, and follows Holden for one
-  identity and its comparison (Section 1).
+  The proof builds on Holden's signed-threshold reduction and Sahraneshinsamani's Perron moment approach, and follows
+  Holden for one identity and its comparison (Section 1).
 - **Checked on paper only.** Lean checks the maximum spread and its attainment; the list of every maximizer is
   proved on paper only ("What Lean checks").
 
@@ -32,7 +32,7 @@ A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 24 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `7b8bdd25…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `21998fb1…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 

@@ -12,7 +12,7 @@ For n = 2 and a = 0, k = 1: the matrix with rows (0, 1) and (1, 1) has eigenvalu
 
 | Part | State |
 |---|---|
-| Paper | final, 24 pages (`paper/preprint.tex`, SHA-256 `7b8bdd25…`). No human review. AI checks only; the last read `391e01e9…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 24 pages (`paper/preprint.tex`, SHA-256 `21998fb1…`). No human review. AI checks only; the last read `391e01e9…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | two theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
@@ -69,11 +69,11 @@ cover every later commit.
 
 ## Novelty and audience
 
-Before this proof the catalog listed SP-08 as partially resolved; it now lists it as Lean verified
-(pull request #465). When this proof was written, on 15 December 2026, earlier proofs covered a = −1, a = 0 when
-3 divides n, a strip of a near −1 in every order, and, with computer assistance, every order up to 20 and the orders
-n ≥ 21 with 0 < a ≤ 43/50. This proof needs no computer search at any order. It builds on Holden's report and on
-Sahraneshinsamani's approach, both in the catalog and cited in the paper, and makes no priority claim. GPT 6.3 Astra
+Before this proof the catalog listed SP-08 as partially resolved; it now lists it as Lean verified (pull request
+#465). When this proof was written, on 15 December 2026, earlier proofs covered a = −1, a = 0 when 3 divides n, a
+strip of a near −1 in every order, and, with computer assistance, every order up to 20 and the orders n ≥ 21 with
+0 < a ≤ 43/50. This proof needs no computer search at any order. It builds on Holden's reduction and report and on
+Sahraneshinsamani's approach, all in the catalog and cited in the paper, and makes no priority claim. GPT 6.3 Astra
 constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5 formalize it in Lean. The
 author directs the research, verification and exposition. The proof has not been examined in depth by human experts;
 the novelty of its ideas has not been established. It has been checked by AI agents; see

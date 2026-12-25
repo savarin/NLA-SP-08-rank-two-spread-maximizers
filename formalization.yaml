@@ -55,6 +55,14 @@ sources:
     relationship: "other"
     author_endorsement: "not-contacted"
     note: "Supplies the question in the form the Lean states, with the diagonal free and existence only."
+  - title: "SP-08: A signed-threshold reduction and three exact finite cases"
+    authors: ["Sidney Holden"]
+    type: "report"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/references/holden-spectral-2026-09-12/SP-08/proof.md"
+    location: "Theorem 1; the finite cases (8, 1/2), (10, 0), (11, 0)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "The paper's form of a maximizer re-derives its signed-threshold reduction (Theorem 1); its finite cases are cited in the Context."
   - title: "SP-08: Centered rank-two sign matrices"
     authors: ["Sidney Holden"]
     type: "report"
@@ -67,10 +75,10 @@ sources:
     authors: ["Nima Sahraneshinsamani"]
     type: "manuscript"
     id: "https://github.com/snima/sp08-perron-moment-continuations/tree/9937d10b31801552228f964ac5ca938158b1b88c"
-    location: "The signed-threshold and Perron moment approach"
+    location: "The Perron moment approach"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "The proof builds on its signed-threshold and Perron moment ideas; the paper derives every comparison."
+    note: "The proof builds on its Perron moment ideas; the paper derives every comparison."
   - title: "SP-08 in dimension eight"
     authors: ["Nima Sahraneshinsamani"]
     type: "manuscript"

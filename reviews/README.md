@@ -38,4 +38,6 @@ name the paper by its old file name.
 
 On 24 December 2026 the context gained one sentence citing Biborski's endpoint theorem and Lu and Urschel's case
 a = 0, the abstract's list of earlier proofs gained that case, and page one's date became 24 December 2026; the
-mathematics is unchanged.
+mathematics is unchanged. Later that day the context gained one sentence crediting Holden's 12 September
+signed-threshold reduction, which the proof re-derives, and his three finite cases; the credits note and the
+acknowledgments now name that reduction as Holden's and Sahraneshinsamani's approach as Perron moment only.

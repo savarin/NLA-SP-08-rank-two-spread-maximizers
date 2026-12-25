@@ -52,7 +52,9 @@ Sendra and Sendra~\cite{calkin-corless} proved the conjecture for $2\le n\le7$ b
 resultants. Holden~\cite{holden} proved it for $-1\le a\le-1+(1+\sqrt2)/n^2$ in every order, and
 Sahraneshinsamani~\cite{sahraneshinsamani-eight} for $n=8$. L\'opez-Alfonso proved it for
 $8\le n\le20$~\cite{lopez-alfonso-small} and for $n\ge21$ with $0<a\le43/50$~\cite{lopez-alfonso-large},
-both computer-assisted. Biborski~\cite[Theorem~5]{biborski} had shown that every maximizer has its
+both computer-assisted. Holden~\cite[Theorem~1]{holden-reduction} had reduced the maximum to finitely
+many signed-threshold matrices, a step Section~\ref{sec:prior} re-derives, and settled
+$(n,a)=(8,1/2),(10,0),(11,0)$ by exact certificates. Biborski~\cite[Theorem~5]{biborski} had shown that every maximizer has its
 entries in $\{a,1\}$, and Lu and Urschel~\cite{lu-urschel} had settled $a=0$ when $3\mid n$.
 The question is SP-08 of the catalog Open Problems in Numerical Linear
 Algebra~\cite{catalog}, which asks for the existence of a rank-two maximizer only.
@@ -130,8 +132,8 @@ integer size, a competing second clique must lie within one vertex of it.
 
 \smallskip
 \noindent{\small
-This proof builds on ideas from Sahraneshinsamani's signed-threshold and
-Perron moment approach~\cite{sahraneshinsamani-continuation}.
+This proof builds on Holden's signed-threshold reduction~\cite[Theorem~1]{holden-reduction} and
+Sahraneshinsamani's Perron moment approach~\cite{sahraneshinsamani-continuation}.
 Identity~\eqref{eq:holden} and its nonpositive comparison follow
 Holden~\cite[Section 4]{holden}. All comparisons are derived below.}
 \subsection{The form of a maximizer}
@@ -1814,8 +1816,8 @@ proves Theorem~\ref{thm:main}.
 
 \section*{Acknowledgments}
 
-The comparisons build on Holden's report~\cite{holden} and on Sahraneshinsamani's
-work~\cite{sahraneshinsamani-eight,sahraneshinsamani-continuation}, both submitted to the
+The comparisons build on Holden's work~\cite{holden-reduction,holden} and on Sahraneshinsamani's
+work~\cite{sahraneshinsamani-eight,sahraneshinsamani-continuation}, all submitted to the
 catalog~\cite{catalog}.
 
 \section*{AI disclosure}
